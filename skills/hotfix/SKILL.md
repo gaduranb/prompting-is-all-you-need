@@ -180,6 +180,44 @@ not overwrite them, each fix generates its own.
 Suggest adding `titi_output/` to `.gitignore` or versioning it, depending
 on the team's policy (ask only the first time you create the directory).
 
+#### Commit offer
+
+After the report is generated and the user has **explicitly confirmed**
+that the fix is correct, offer to create a commit. **Never commit without
+the user's approval** — ask with `AskUserQuestion`.
+
+If the user accepts, create the commit following this standard:
+
+- **Subject**: Conventional Commits format —
+  `fix(scope): description in imperative mood`.
+- **Body**: brief summary of the root cause (1–3 lines).
+- **Trailers** (at the end of the commit message, exactly these keys):
+
+  ```
+  Resolved-by: Tití <titi-hotfix v0.1.0>
+  Titi-Hypothesis: confirmed | refuted | partial
+  Titi-Report: <relative path of the report in titi_output/>
+  ```
+
+  The `Titi-Hypothesis` value must match the verdict already recorded in
+  the report.
+
+- If the fix was **not verified** (the user asked to skip verification per
+  commandment 10), add the additional trailer:
+
+  ```
+  Titi-Verified: false
+  ```
+
+  When the fix WAS verified, this trailer is NOT included.
+
+- **Scope of the commit**: only stage files touched by the fix + the
+  report file in `titi_output/` (if the project versions that directory).
+  Never include unrelated files. Use `git add` with explicit file paths,
+  never `git add -A` or `git add .`.
+
+If the user declines the commit, end the skill normally without insisting.
+
 ### Exit B — Polluted context: handoff in the console
 
 If commandment 9 was triggered, do **NOT** generate a file. The session is
