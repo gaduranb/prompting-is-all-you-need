@@ -1,0 +1,13 @@
+{
+  "name": "titi",
+  "owner": { "name": "Guillermo Durán" },
+  "description": "Tití — Prompting is all you need",
+  "plugins": [
+    {
+      "name": "titi",
+      "source": "./",
+      "description": "Structured prompting methodology skills for Claude Code",
+      "version": "0.1.0"
+    }
+  ]
+}

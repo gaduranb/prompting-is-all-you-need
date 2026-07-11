@@ -78,23 +78,17 @@ los mandamientos 1–5. La salida de un Tití fallido es un prompt Tití.
 
 | Skill | Estado | Qué hace |
 |-------|--------|----------|
-| [`titi-hotfix`](skills/titi-hotfix/SKILL.md) | 🚧 v0 | Convierte cualquier reporte de bug en un hotfix diagnosticado, con causa raíz y evidencia verificada. |
-| `titi-feature` | 🗺️ Roadmap | Estructurar la construcción de una feature nueva. |
-| `titi-refactor` | 🗺️ Roadmap | Refactorizar con contexto y alcance explícitos. |
+| [`/titi:hotfix`](skills/hotfix/SKILL.md) | 🚧 v0 | Convierte cualquier reporte de bug en un hotfix diagnosticado, con causa raíz y evidencia verificada. |
+| `/titi:feature` | 🗺️ Roadmap | Estructurar la construcción de una feature nueva. |
+| `/titi:refactor` | 🗺️ Roadmap | Refactorizar con contexto y alcance explícitos. |
 
-### Instalación de `titi-hotfix`
+### Instalación
 
-Copia la carpeta de la skill en tu proyecto:
+Agrega el marketplace e instala el plugin:
 
-```bash
-mkdir -p .claude/skills
-cp -r skills/titi-hotfix .claude/skills/
 ```
-
-O instálala globalmente para todos tus proyectos:
-
-```bash
-cp -r skills/titi-hotfix ~/.claude/skills/
+/plugin marketplace add gaduranb/prompting-is-all-you-need
+/plugin install titi@titi
 ```
 
 ### Uso
@@ -102,7 +96,7 @@ cp -r skills/titi-hotfix ~/.claude/skills/
 Invócala explícitamente:
 
 ```
-/titi-hotfix el login falla después del timeout de sesión
+/titi:hotfix el login falla después del timeout de sesión
 ```
 
 O deja que se active sola: cuando reportes un bug de forma vaga ("esto no

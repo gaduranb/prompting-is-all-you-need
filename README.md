@@ -78,23 +78,17 @@ of commandments 1–5. The output of a failed Tití is a Tití prompt.
 
 | Skill | Status | What it does |
 |-------|--------|--------------|
-| [`titi-hotfix`](skills/titi-hotfix/SKILL.md) | 🚧 v0 | Turns any bug report into a diagnosed hotfix, with a verified root cause and evidence. |
-| `titi-feature` | 🗺️ Roadmap | Structure the construction of a new feature. |
-| `titi-refactor` | 🗺️ Roadmap | Refactor with explicit context and scope. |
+| [`/titi:hotfix`](skills/hotfix/SKILL.md) | 🚧 v0 | Turns any bug report into a diagnosed hotfix, with a verified root cause and evidence. |
+| `/titi:feature` | 🗺️ Roadmap | Structure the construction of a new feature. |
+| `/titi:refactor` | 🗺️ Roadmap | Refactor with explicit context and scope. |
 
-### Installing `titi-hotfix`
+### Installation
 
-Copy the skill folder into your project:
+Add the marketplace and install the plugin:
 
-```bash
-mkdir -p .claude/skills
-cp -r skills/titi-hotfix .claude/skills/
 ```
-
-Or install it globally for all your projects:
-
-```bash
-cp -r skills/titi-hotfix ~/.claude/skills/
+/plugin marketplace add gaduranb/prompting-is-all-you-need
+/plugin install titi@titi
 ```
 
 ### Usage
@@ -102,7 +96,7 @@ cp -r skills/titi-hotfix ~/.claude/skills/
 Invoke it explicitly:
 
 ```
-/titi-hotfix login fails after session timeout
+/titi:hotfix login fails after session timeout
 ```
 
 Or let it trigger on its own: when you report a bug vaguely ("this doesn't

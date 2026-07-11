@@ -1,0 +1,9 @@
+{
+  "name": "titi",
+  "description": "Tití — Structured prompting methodology for Claude Code. Stop vibe coding, flow with Tití.",
+  "version": "0.1.0",
+  "author": { "name": "Guillermo Durán" },
+  "license": "MIT",
+  "homepage": "https://github.com/gaduranb/prompting-is-all-you-need",
+  "keywords": ["prompting", "methodology", "hotfix", "claude-code"]
+}
