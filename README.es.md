@@ -7,162 +7,216 @@
 </p>
 
 # 🐒 Tití — Prompting is all you need
-
+ 
 > **Deja el vibe coding, fluye con Tití.**
 > *Stop vibe coding, flow with Tití.*
-
+ 
 Metodología de prompting estructurado para equipos de desarrollo que usan
 [Claude Code](https://code.claude.com), implementada como una familia de
 skills. Nacida en Colombia 🇨🇴, nombrada por el tití cabeciblanco: pequeño,
 ágil y preciso.
-
+ 
 ---
-
+ 
 > ## 🚧 Versión en construcción
 >
 > Esta es una **primera versión (v0.x)** de la metodología y sus skills.
 > Está en fase de diseño, prueba y calibración con casos reales, y **puede
 > cambiar sin previo aviso** hasta su oficialización como v1.0.
 > Feedback, issues y experiencias de uso son bienvenidos desde ya.
-
+ 
 ---
-
+ 
 ## El problema
-
+ 
 Los ingenieros vibecodean: le dicen a Claude *"esto no funciona,
 resuélvelo"* — sin contexto, sin análisis, sin estructura — e iteran
 indefinidamente sobre el mismo problema sin cuestionarlo. El resultado es
 conocido: sesiones eternas, contexto contaminado con intentos fallidos,
 parches que suprimen síntomas y cero aprendizaje para el equipo.
-
+ 
 El problema no es el modelo. Es cómo le hablas.
-
+ 
 Así como *Attention Is All You Need* cambió la arquitectura de los modelos,
 Tití busca cambiar la arquitectura de cómo los desarrolladores se comunican
 con ellos.
-
-## La metodología
-
-Tití estructura cada interacción con Claude en dos fases, gobernadas por
-**10 mandamientos**. Las fases 1–5 son responsabilidad del ingeniero
-(diagnóstico); las 6–10, del modelo (ejecución disciplinada).
-
-### Fase 1 — Diagnóstico
-
-El ingeniero aporta el conocimiento que el modelo no puede inferir.
-Sin diagnóstico completo, no se toca código.
-
-| # | Mandamiento | Idea central |
-|---|-------------|--------------|
-| 1 | **Describe el síntoma, literal** | El error exacto, el stack trace, la captura. Nunca de memoria. |
-| 2 | **Declara la condición de reproducción** | Qué acción lo dispara, con qué dato, en qué entorno. |
-| 3 | **Define el comportamiento esperado** | Cómo se ve lo correcto, en términos observables. |
-| 4 | **Señala las fuentes de verdad** | Archivos, docs y patrones del codebase contra los que validar. |
-| 5 | **Formula la hipótesis del gap** | Dónde crees que está la brecha y por qué. El sello de Tití: pensar antes de delegar. |
-
-### Fase 2 — Ejecución
-
-| # | Mandamiento | Idea central |
-|---|-------------|--------------|
-| 6 | **Convierte lo esperado en un check ejecutable** | Un test que falle reproduciendo el bug, antes del fix. |
-| 7 | **Ataca la causa raíz, no suprimas el síntoma** | Prohibido el catch vacío, el retry que oculta, el test comentado. |
-| 8 | **Exige evidencia, no afirmaciones** | Output del check, comando y resultado. Nunca "listo, arreglado". |
-| 9 | **Dos correcciones fallidas = contexto contaminado** | `/clear` y reinicio con relevo estructurado, no insistencia por inercia. |
-| 10 | **Si no puedes verificarlo, no lo despliegues** | Sin check en verde no hay commit; sin evidencia no hay merge. |
-
-La metodología es **recursiva**: cuando una sesión se contamina, Tití genera
-un prompt de relevo listo para copiar que tiene exactamente la estructura de
-los mandamientos 1–5. La salida de un Tití fallido es un prompt Tití.
-
+ 
+## ¿Qué es "un Tití"?
+ 
+En esta metodología, **un Tití es un proyecto con un propósito particular** —
+un microservicio, un monolito, un POC, un backend+front. El límite de un Tití
+es un límite de **comprensión, no de despliegue**: un repo puede contener
+varios Titís, y un servicio enorme suele ser varios Titís viviendo en el
+mismo desplegable.
+ 
+Todo en la metodología es **ingeniería guiada por hipótesis**: cada
+interacción empieza declarando una hipótesis (dónde está el bug, cómo está
+estructurado el sistema) y termina con un veredicto (confirmada o refutada).
+No tienes que acertar — tienes que pensar antes de delegar.
+ 
+## El ciclo de vida
+ 
+```
+/titi:design   →  diseñar el Tití       (qué es, sus dominios, sus límites)
+/titi:feature  →  construir sobre él   (roadmap)
+/titi:hotfix   →  reparar con evidencia (v0)
+```
+ 
 ## Skills
-
+ 
 | Skill | Estado | Qué hace |
-|-------|--------|----------|
-| [`/titi:hotfix`](skills/hotfix/SKILL.md) | 🚧 v0 | Convierte cualquier reporte de bug en un hotfix diagnosticado, con causa raíz y evidencia verificada. |
-| `/titi:feature` | 🗺️ Roadmap | Estructurar la construcción de una feature nueva. |
+|---|---|---|
+| [`/titi:design`](skills/design/SKILL.md) | 🚧 v0 | Diseña tu Tití a muy alto nivel — dominios, límites, relaciones — expresados como mapas visuales navegables. Nada se lee sin tu consentimiento; nada se genera sin tu confirmación. |
+| [`/titi:hotfix`](skills/hotfix/SKILL.md) | 🚧 v0 | Convierte cualquier reporte de bug en un hotfix diagnosticado, con causa raíz verificada, evidencia y un commit trazable. |
+| `/titi:feature` | 🗺️ Roadmap | Estructurar la construcción de una feature nueva, gateada por el mapa de diseño. |
+| `/titi:poc` | 🗺️ Roadmap | Validar una idea rápido: una hipótesis, una feature, un stack opinado. |
+| `/titi:ui` | 🗺️ Roadmap | Disciplinar el flujo mockup→código (design system como fuente de verdad, check de fidelidad visual). |
 | `/titi:refactor` | 🗺️ Roadmap | Refactorizar con contexto y alcance explícitos. |
-
+ 
 ### Instalación
-
+ 
 Agrega el marketplace e instala el plugin:
-
+ 
 ```
 /plugin marketplace add gaduranb/prompting-is-all-you-need
 /plugin install titi@titi
 ```
-
-### Uso
-
-Invócala explícitamente:
-
+ 
+## `/titi:design` — la capa de diseño
+ 
+Antes de construir nada, diseña tu Tití: una **hipótesis estructural** de
+sus dominios, qué queda fuera de su límite y cómo se relacionan sus partes —
+a muy alto nivel (sin contratos, sin endpoints, sin puertos; eso viene
+después, en otro lugar).
+ 
+El diseño se expresa como **mapas** que viven en `titi_output/titi_map/`:
+ 
 ```
-/titi:hotfix el login falla después del timeout de sesión
+titi_output/titi_map/
+  titi-map.md                    ← nivel 0: los dominios   (fuente de verdad)
+  titi-map.html                  ← su proyección visual    (interactiva, un solo archivo)
+  titi-child-<dominio>.md/.html  ← nivel 1: un dominio expandido en features
 ```
-
-O deja que se active sola: cuando reportes un bug de forma vaga ("esto no
-funciona"), Tití te detendrá y te pedirá el diagnóstico completo antes de
-tocar código. Esa fricción inicial es la metodología funcionando.
-
-Al cerrar un fix exitoso, Tití deja un reporte auditable en
-`titi_output/fixes_applied/` — la bitácora de hipótesis confirmadas y
-refutadas de tu equipo.
-
+ 
+Cómo funciona el sistema de mapas:
+ 
+- **El markdown es la fuente de verdad; el HTML es una proyección** —
+  interactiva, con branding, autocontenida, navegable (clic en un dominio →
+  abre su mapa de features; breadcrumb para volver; navbar de hermanos).
+- **Cada mapa cabe en una pantalla.** Máximo ~9 nodos por mapa. Si tu
+  sistema necesita más, el mapa no crece — el Tití se divide. Un mapa
+  que no cabe en la comprensión humana ES el diagnóstico.
+- **Pereza deliberada:** solo el nivel 0 se crea de entrada. El mapa de
+  features de cada dominio se genera la primera vez que alguien trabaja
+  ahí ("mapa pendiente" hasta entonces).
+- Cada nodo declara su propósito **y lo que NO es su responsabilidad**
+  — la línea que evita que los equipos mezclen dominios.
+- Las incertidumbres son ciudadanos de primera clase: van a **hipótesis
+  abiertas**, para ser refutadas construyendo — nunca al grafo como hechos.
+## `/titi:hotfix` — la capa de reparación
+ 
+Estructura cada conversación de bug en dos fases gobernadas por
+**10 mandamientos**: 1–5 son el diagnóstico del ingeniero (síntoma literal,
+condición de reproducción, comportamiento esperado, fuentes de verdad y la
+**hipótesis del gap** — el sello de Tití), 6–10 son la ejecución
+disciplinada del modelo (test que falle primero, causa raíz, evidencia,
+higiene de contexto, sin verificación → no se despacha). Detalle completo
+en la [skill](skills/hotfix/SKILL.md).
+ 
+Cada fix exitoso deja:
+ 
+- un reporte auditable en `titi_output/fixes_applied/` — la bitácora de
+  hipótesis confirmadas y refutadas de tu equipo, y
+- un **commit trazable** (ofrecido, nunca forzado) con git trailers:
+```
+fix(auth): redirigir sesiones expiradas a /login
+ 
+Resolved-by: Tití <titi-hotfix v0.1.0>
+Titi-Hypothesis: refuted
+Titi-Report: titi_output/fixes_applied/2026-07-11-session-timeout.md
+```
+ 
+Lo que hace tu historial consultable con git plano:
+ 
+```bash
+# ¿Cuántos fixes resolvió Tití este trimestre?
+git log --since="3 months ago" --grep="Resolved-by: Tití" --oneline | wc -l
+```
+ 
+La metodología es **recursiva**: cuando una sesión se contamina, Tití
+imprime un prompt de relevo listo para copiar con exactamente la estructura
+de los mandamientos 1–5. La salida de un Tití fallido es un prompt Tití.
+ 
+## Los artefactos de Tití se versionan. Siempre.
+ 
+Todo lo que Tití produce vive en `titi_output/` y **viaja con el repo**:
+los mapas son conocimiento estructural compartido, los reportes de fix son
+la pista de auditoría del equipo. Nada de esto es output descartable de
+build — es memoria del proyecto. Poner `titi_output/` en `.gitignore` es
+una desviación de la metodología, y las skills lo señalarán.
+ 
 ## Tití y las metodologías macro (BMAD, Spec-kit, BMALPH...)
-
-Tití no compite con marcos de proceso como BMAD, Spec-kit o BMALPH —
-opera en otra capa:
-
+ 
+Tití no compite con marcos de proceso — opera en otra capa:
+ 
 ```
 Metodología macro → qué construir y en qué orden        (nivel proceso)
 Tití              → cómo comunicarle cada tarea a Claude (nivel conversación)
 Vibe coding       → ninguna capa, caos puro
 ```
-
+ 
 **Si ya tienes una metodología macro**, Tití convive como un **inquilino**:
-se instala dentro de tu proceso sin exigirle cambios al edificio. BMAD,
-Spec-kit o BMALPH te dan la estructura macro — fases, specs, stories — pero
-cuando el ingeniero se sienta a ejecutar una tarea concreta, queda solo
-frente a Claude. Ahí aparece el *"no funciona, resuélvelo"*. Tití habita
-exactamente ese vacío: la conversación individual dentro de cada story o
-spec que tu metodología ya definió.
-
+se instala dentro de tu proceso sin exigirle cambios al edificio. Los marcos
+macro te dan fases, specs y stories — pero cuando el ingeniero se sienta a
+ejecutar una tarea concreta, queda solo frente a Claude. Tití habita
+exactamente ese vacío.
+ 
 **Si tu proyecto nació sin metodología** — como tantos — Tití funciona
-igual de bien por sí solo: no necesita specs previas, épicas ni fases para
-operar. Es la puerta de entrada más barata a trabajar con disciplina:
-empiezas estructurando cada conversación, y si algún día adoptas un marco
-macro, Tití ya está ahí, listo para mudarse como inquilino.
-
+igual de bien por sí solo. Es la puerta de entrada más barata a trabajar
+con disciplina, y si algún día adoptas un marco macro, Tití ya está ahí,
+listo para mudarse como inquilino.
+ 
+**Filosofía de artefactos:** las metodologías macro son dueñas de los
+documentos del proyecto (PRDs, constituciones, specs); Tití los *consume*
+como fuentes de verdad y produce solo artefactos del tamaño de una
+conversación — el mapa de diseño, el diagnóstico, el reporte del fix.
+Specs proporcionales: nunca un mazo para romper una nuez.
+ 
 ## Respaldo
-
+ 
 Los mandamientos de ejecución (6–10) están alineados con la guía oficial
 de Anthropic; los de diagnóstico (1–5) nacen de práctica empírica en
 proyectos reales y convergen con esa guía — con un aporte propio: la
-**hipótesis del gap** (mandamiento 5), que exige al ingeniero un acto de
-razonamiento antes de delegar.
-
+**hipótesis del gap**, que exige al ingeniero un acto de razonamiento
+antes de delegar.
+ 
+El contexto de la industria refuerza el caso: la adopción de IA está en
+máximos históricos mientras la confianza en el output de IA sigue cayendo,
+y la frustración #1 reportada es código que está *"casi bien, pero no del
+todo"*. Lo que los equipos dicen necesitar es evidencia y verificabilidad —
+exactamente la capa que Tití empaqueta en cada conversación.
+ 
 Referencias oficiales:
-
+ 
 - [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) — docs oficiales
 - [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) — blog de ingeniería de Anthropic
 - [Anthropic Academy](https://anthropic.skilljar.com/) — cursos oficiales (Claude Code 101, Agent Skills, Subagents)
-
 ## Estado del proyecto y contribuciones
-
-- **v0.x — en construcción.** La estructura de los mandamientos, los
-  formatos de reporte y el protocolo de relevo están en calibración con
-  bugs reales.
-- La v1.0 se oficializará cuando la skill `titi-hotfix` haya sido probada
-  en suficientes casos y la metodología quede congelada.
+ 
+- **v0.x — en construcción.** Ambas skills se están calibrando contra
+  bugs reales y sistemas reales (incluyendo un servicio en producción
+  con 116 features).
+- La v1.0 se oficializará cuando las skills hayan sido probadas en
+  suficientes casos y la metodología quede congelada.
 - ¿Ideas, casos de uso, resultados? Abre un
   [issue](../../issues) — especialmente valiosos los reportes de
-  "usé Tití en este bug y pasó esto".
-
+  "usé Tití en esto y pasó esto".
 ## Licencia
-
+ 
 [MIT](LICENSE) — usa, modifica y comparte libremente, conservando la
 atribución.
-
+ 
 ---
-
+ 
 *Tití — Prompting is all you need. La primera metodología de prompting
 estructurado para Claude Code nacida en Latinoamérica.* 🇨🇴
