@@ -122,6 +122,12 @@ How the map system works:
   — the line that keeps teams from mixing domains.
 - Uncertainties are first-class: they go to **open hypotheses**, to be
   refuted by building — never into the graph as facts.
+ 
+<p align="center">
+  <img src="assets/titi-map-example.png" alt="Example: Tití map for a logistics platform" width="800">
+  <br><em>Example: level 0 map of a logistics platform — 9 domains, 5 actors, 6 externals, all computed by the layout engine.</em>
+</p>
+ 
 ## `/titi:hotfix` — the repair layer
  
 Structures every bug conversation in two phases governed by

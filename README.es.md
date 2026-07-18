@@ -122,6 +122,12 @@ Cómo funciona el sistema de mapas:
   — la línea que evita que los equipos mezclen dominios.
 - Las incertidumbres son ciudadanos de primera clase: van a **hipótesis
   abiertas**, para ser refutadas construyendo — nunca al grafo como hechos.
+ 
+<p align="center">
+  <img src="assets/titi-map-example.png" alt="Ejemplo: mapa Tití de una plataforma logística" width="800">
+  <br><em>Ejemplo: mapa nivel 0 de una plataforma logística — 9 dominios, 5 actores, 6 externos, todo computado por el motor de layout.</em>
+</p>
+ 
 ## `/titi:hotfix` — la capa de reparación
  
 Estructura cada conversación de bug en dos fases gobernadas por
