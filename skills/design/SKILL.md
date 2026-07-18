@@ -191,17 +191,27 @@ footer with the maintenance rule.
 
 ### The HTML (projection)
 
-**NEVER generate the HTML from scratch.** Instantiate the skill's
-templates:
+**NEVER generate the HTML from scratch and NEVER write coordinates.** The
+templates embed a **layout engine** that computes all geometry (zones,
+radii, barycenter rail ordering, edge ports, clearance, labels).
+Instantiate the level's template:
 - Level 0 → `assets/template-parent.html`
 - Level 1 → `assets/template-child.html`
 
-Replace only: title, breadcrumb, boundary label, nodes, edges, cards
-(`const fichas`), adjacency (`const vecinos`), sibling navbar, and legend.
-Respect the layout contract in `assets/layout-contract.md`: actors on the
-left, children inside the boundary, externals top/right, artifacts on the
-right; circle=child, dashed rect=external, solid rect=artifact; solid
-edge=synchronous, animated purple=asynchronous, dotted=cross-cutting.
+and replace ONLY the `const graph` block:
+- `meta`: titi, level, domain, domains[] (in order — assigns the accents),
+  siblings[] (with active/map/pending state), sourceMd, version.
+- `nodes`: id, type (`actor` | `child` | `external` | `artifact` | `ref`),
+  name, sub, card (the hover card). Optional: `rail:"top"` on externals,
+  `href` and `state` on level-0 domains, `dom` on references.
+- `edges`: from, to, label, type (`sync` | `async` | `cross`).
+
+Order the `child` nodes following the main flow (the engine places them in
+that order). A feature from ANOTHER domain of the same Tití is modeled as
+a `type:"ref"` node with `dom:"<owning-domain>"` — the engine paints it on
+the bottom rail with its domain's accent. It is not an external: it lives
+inside the Tití, outside this domain. The full contract lives in
+`assets/layout-contract.md`.
 
 Navigation conventions:
 - Boundary label at level 1: `▞ <titi> ▸ <domain>` (parent dimmed, current

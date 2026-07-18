@@ -103,6 +103,15 @@ How the map system works:
 - **The markdown is the source of truth; the HTML is a projection** —
   interactive, branded, self-contained, navigable (click a domain → open
   its feature map; breadcrumb back; sibling navbar).
+- **Data-driven layout:** the skill writes only the graph data
+  (`const graph = {meta, nodes, edges}`) — an embedded JS engine
+  computes all geometry at render time: barycenter rail ordering
+  (Sugiyama), computed rail-side selection, perimeter ports with angular
+  separation, node clearance, and label collision resolution. No
+  hardcoded coordinates, ever.
+- **Cross-domain references:** a `ref` node type represents a feature
+  from another domain in the same Tití, drawn in the bottom rail with
+  that domain's accent color + a "@ domain" chip.
 - **Every map fits one screen.** Max ~9 nodes per map. If your system
   needs more, the map doesn't get bigger — the Tití gets split. A map
   that doesn't fit in human comprehension IS the diagnosis.

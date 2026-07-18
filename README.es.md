@@ -103,6 +103,15 @@ Cómo funciona el sistema de mapas:
 - **El markdown es la fuente de verdad; el HTML es una proyección** —
   interactiva, con branding, autocontenida, navegable (clic en un dominio →
   abre su mapa de features; breadcrumb para volver; navbar de hermanos).
+- **Layout data-driven:** la skill solo escribe los datos del grafo
+  (`const graph = {meta, nodes, edges}`) — un motor JS embebido computa
+  toda la geometría al renderizar: ordenamiento de rieles por baricentro
+  (Sugiyama), selección de riel computada, puertos perimetrales con
+  separación angular, esquive de nodos y resolución de colisiones entre
+  labels. Nunca coordenadas hardcodeadas.
+- **Referencias cross-dominio:** un tipo de nodo `ref` representa una
+  feature de otro dominio del mismo Tití, dibujado en el riel inferior
+  con el color de acento de ese dominio + chip "@ dominio".
 - **Cada mapa cabe en una pantalla.** Máximo ~9 nodos por mapa. Si tu
   sistema necesita más, el mapa no crece — el Tití se divide. Un mapa
   que no cabe en la comprensión humana ES el diagnóstico.

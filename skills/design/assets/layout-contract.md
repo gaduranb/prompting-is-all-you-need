@@ -1,9 +1,12 @@
 # Tití Map — Layout Contract
 
 > This contract makes every Tití map read the same way, in every project,
-> at every level. The renderer (human or model) applies these rules — it
-> never rediscovers the design. Templates: `template-parent.html` (level 0),
-> `template-child.html` (level 1).
+> at every level. Geometry is computed by the **layout engine embedded in
+> the templates** — never by the model. The skill writes ONLY the
+> `const graph` data block (nodes, edges, meta); the engine derives zones,
+> radii, rail order (barycenter), edge ports, clearance, and labels.
+> Deterministic: same graph, same map. Templates:
+> `template-parent.html` (level 0), `template-child.html` (level 1).
 
 ## 1. Canvas and zones
 
@@ -35,6 +38,10 @@ force layouts):
   right rail, outside the boundary. Max 4 per rail; if more, stack the
   right rail tighter before using the top edge.
 - **Artifacts** (persisted outputs): solid rects, bottom-right corner.
+- **Bottom rail — cross-domain references:** features that live in ANOTHER
+  domain of the same Tití. Inside the Tití, outside this domain. The
+  vertical axis gains full semantics: left = who uses it; top/right =
+  outside the Tití; **bottom = inside the Tití, another domain**.
 
 ## 2. Shape grammar (invariant across levels)
 
@@ -44,6 +51,7 @@ force layouts):
 | External | Rect rx 12 | Gray dashed stroke, gray-tint fill |
 | Persisted artifact | Rect rx 10 | Ink solid stroke, ink-tint fill |
 | Actor | Circle r 46 | Ink stroke, panel fill |
+| Cross-domain reference (`ref`) | Circle r 34, dashed | Stroke + `@ domain` chip in the **owning domain's accent color**; click navigates to that domain's map |
 
 Every node carries: name (mono, 13px), a sub-label (9.5px gray). Children
 at level 0 additionally carry either `N features` + `▸ open map` (purple,
@@ -72,6 +80,15 @@ Every edge has a short label (9.5px). Tools/integrations are edges labeled
 --morado #4B41D6   brand purple (the logo brackets) — children, async, active states
 ```
 
+**Domain accent palette** (deterministic, assigned by domain order in
+`graph.meta.domains`, used on cross-domain reference nodes):
+
+```
+#0E8A7B  #D97A3D  #4B41D6  #B84A8E  #5B8A2E  #C9A227  #3B7BC4  #8A5BD6  #C24B4B
+```
+
+Nine muted hues — one per domain, matching the 9-node rule.
+
 Type: display `Sora` (700/800 for wordmark), everything technical
 `JetBrains Mono`. The header lockup is: monkey mark (embedded base64) +
 `<Tití>` wordmark with purple brackets + breadcrumb.
@@ -98,7 +115,23 @@ Type: display `Sora` (700/800 for wordmark), everything technical
 - **Footer source line**: `projected from <file>.md · the markdown is the
   source of truth`. Always.
 
-## 7. Density rules — one screen, no scroll
+## 7. The layout engine (who computes what)
+
+The templates embed a deterministic layout engine (JS). Division of labor:
+
+| The skill / author writes | The engine computes |
+|---|---|
+| `graph.meta` (titi, level, domain, domains[], siblings[], sourceMd) | Boundary size, title strip, breadcrumb, navbar, legend per level |
+| `graph.nodes` (id, type, name, sub, card; `rail:"top"`, `href`, `state`, `dom`) | Zone assignment, density radii, grid slots, rail positions by **barycenter**, and **rail-side selection**: an external's side is computed from where its connected children sit (the hierarchical-edge principle — an edge enters the boundary by the side nearest its target, never traversing the interior). The `rail:"top"` hint is honored only if every connected child is in the top row. |
+| `graph.edges` (from, to, label, type) | Perimeter **ports** with angular spread, **clearance** bows around nodes, **label collision resolution** (labels slide along their path until they overlap nothing), adjacency for hover |
+
+**NEVER write coordinates. NEVER edit the engine per-map** — engine
+improvements ship as plugin updates and re-project every map on next open.
+Rail ordering uses the Sugiyama barycenter heuristic: each rail node sits
+at the average position of the children it connects to (ties: higher
+degree first, then child proximity to the rail).
+
+## 8. Density rules — one screen, no scroll
 
 The viewBox NEVER grows beyond `1080×570` and the map NEVER scrolls: a
 Tití map is legible at a glance or it is wrong. When a map gets dense,
@@ -112,7 +145,9 @@ apply these rules in order:
 | 5–6 | r 40–46 |
 | 7–9 | r 36–42 |
 
-**b. Place children on grid slots, not freeform.** Distribute inside the
+**b. Place children on grid slots, not freeform** (the engine does this;
+authors control the order: children are placed in `graph.nodes` order,
+row-major — order them following the main flow). Distribute inside the
 boundary (below the title strip) as: 1–3 → triangle/column; 4 → 2×2;
 5–6 → 2 rows × 3 columns; 7–9 → 3×3. Then nudge individual nodes toward
 their main edges to shorten paths — but keep the gutters:
@@ -135,11 +170,11 @@ their main edges to shorten paths — but keep the gutters:
 2. Drop node sub-labels (keep them in the hover card).
 3. Drop cross-cutting edge labels (hover card).
 4. Expand the boundary to its max (§1).
-5. Still cramped or >9 children? **That is the split signal** (§8 rule 1):
+5. Still cramped or >9 children? **That is the split signal** (§9 rule 1):
    the map is not too small — the Tití is too big. Propose splitting.
    Never enlarge the canvas, never allow scroll.
 
-## 8. Hard rules
+## 9. Hard rules
 
 1. **~9 nodes maximum per map.** Exceeded → split the Tití or regroup
    domains. Never draw bigger.
@@ -150,7 +185,7 @@ their main edges to shorten paths — but keep the gutters:
 4. **Never restyle.** New needs (a theme, a new node type) are template
    changes shipped with the plugin — not per-map improvisation.
 
-## 9. File naming
+## 10. File naming
 
 ```
 titi-map.(md|html)              level 0
