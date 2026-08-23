@@ -1,0 +1,3 @@
+# Todo el repositorio requiere revisión del propietario.
+# Solo tiene efecto si la ruleset de `main` exige "require code owner review".
+*       @gaduranb
