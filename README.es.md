@@ -57,9 +57,10 @@ No tienes que acertar — tienes que pensar antes de delegar.
 ## El ciclo de vida
  
 ```
-/titi:design   →  diseñar el Tití       (qué es, sus dominios, sus límites)
-/titi:feature  →  construir sobre él   (roadmap)
-/titi:hotfix   →  reparar con evidencia (v0)
+/titi:design     →  diseñar el Tití        (qué es, sus dominios, sus límites)
+/titi:prototype  →  prototipar su frontend (brief → conceptos → MVP funcional)
+/titi:feature    →  construir sobre él     (roadmap)
+/titi:hotfix     →  reparar con evidencia  (v0)
 ```
  
 ## Skills
@@ -67,10 +68,10 @@ No tienes que acertar — tienes que pensar antes de delegar.
 | Skill | Estado | Qué hace |
 |---|---|---|
 | [`/titi:design`](skills/design/SKILL.md) | 🚧 v0 | Diseña tu Tití a muy alto nivel — dominios, límites, relaciones — expresados como mapas visuales navegables. Nada se lee sin tu consentimiento; nada se genera sin tu confirmación. |
+| [`/titi:prototype`](skills/prototype/SKILL.md) | 🚧 v0 | Lleva un brief a un prototipo de frontend funcional: conceptos de diseño con identidad propia, una pantalla piloto validada y luego el resto. Apruebas viendo, nunca leyendo tokens. |
 | [`/titi:hotfix`](skills/hotfix/SKILL.md) | 🚧 v0 | Convierte cualquier reporte de bug en un hotfix diagnosticado, con causa raíz verificada, evidencia y un commit trazable. |
 | `/titi:feature` | 🗺️ Roadmap | Estructurar la construcción de una feature nueva, gateada por el mapa de diseño. |
 | `/titi:poc` | 🗺️ Roadmap | Validar una idea rápido: una hipótesis, una feature, un stack opinado. |
-| `/titi:ui` | 🗺️ Roadmap | Disciplinar el flujo mockup→código (design system como fuente de verdad, check de fidelidad visual). |
 | `/titi:refactor` | 🗺️ Roadmap | Refactorizar con contexto y alcance explícitos. |
  
 ### Instalación
@@ -128,6 +129,78 @@ Cómo funciona el sistema de mapas:
   <br><em>Ejemplo: mapa nivel 0 de una plataforma logística — 9 dominios, 5 actores, 6 externos, todo computado por el motor de layout.</em>
 </p>
  
+## `/titi:prototype` — la capa de prototipado
+
+Lleva un brief a un **prototipo de frontend funcional**, con gates en cada
+fase:
+
+```
+brief → conceptos de diseño → pantalla piloto → todas las pantallas
+         (Gate 1)             (Gates 2a/2b)      (gate ligero por lote)
+```
+
+Nada escala antes de validarse: no se diseña ninguna pantalla antes del
+Gate 1, no hay código del piloto antes del Gate 2a, no hay pantallas
+adicionales antes del Gate 2b. Y **apruebas viendo** — cada gate presenta
+un diseño renderizado, nunca códigos hex ni nombres de fuentes en consola.
+Gates y menús siempre con opciones seleccionables, nunca texto plano.
+
+Invocarla sin contexto abre un menú: **Full MVP** (el pipeline completo),
+**Design System** (solo conceptos — entrega el paquete y termina),
+**Continue project** (lee el estado del proyecto y retoma en la fase que
+corresponde) y **Brand assets** (próximamente). El menú es elástico: si tu
+mensaje ya trae intención y brief, arranca directo.
+
+### Concepto-primero: cada proyecto nace estéticamente de cero
+
+No hay catálogo de direcciones estéticas para elegir — eso es justamente
+lo que hace que todo producto hecho con IA parezca el mismo producto. En
+cambio, el Gate 1 deriva 2–3 **conceptos con identidad propia** (nombre
+propio, historia, paleta) desde el **mundo material del sujeto**: los
+objetos, materiales y luces reales del dominio del brief. Una cafetería
+recibe la crema de la extracción, el costal de fique, la balanza, el vapor
+— no un tema llamado *editorial-warm*.
+
+Los conceptos deben diferenciarse en técnica de superficie *y* en
+temperatura, para que tu elección sea una elección real. Y hay un piso
+anti-plano: toda superficie combina mínimo dos de {borde, sombra en capas,
+blur, gradiente, textura}, y cada lámina abre con una franja hero que
+demuestra el concepto a máxima intensidad.
+
+<p align="center">
+  <img src="assets/titi-prototype-concepts.png" alt="Ejemplo: Gate 1 de una cafetería colombiana — tres conceptos, tres mundos" width="800">
+  <br><em>Gate 1 de una cafetería: tres conceptos, tres mundos — cada uno derivado de un objeto real del café colombiano, con su propia paleta, técnica y firma.</em>
+</p>
+
+### Qué orquesta
+
+Tres capas, un solo criterio: el diseño ocurre en el canvas de **Efecto**
+(artboards vivos, shaders, brand systems — puedes editarlos tú mismo), la
+implementación ocurre con **HeroUI v3** (consultado con sus scripts de docs
+reales, porque la memoria del modelo sobre la librería se considera
+desactualizada por defecto) y el criterio estético viene de
+**frontend-design**. Si el MCP de Efecto no está disponible, el flujo
+completo funciona igual — el canvas se vuelve láminas HTML autocontenidas y
+ningún gate cambia.
+
+### El entregable es un contrato, y es la memoria
+
+El Gate 1 materializa `titi_output/design_system/`:
+
+```
+titi_output/design_system/
+  titi-tokens.md        ← el contrato: concepto, tokens, firma, gates superados
+  design-preview.html   ← la lámina del concepto aprobado (autocontenida)
+  theme.css             ← los tokens como variables CSS, listas para HeroUI
+  assets/               ← exports del artboard aprobado
+```
+
+`titi-tokens.md` es lo que permite que la skill sobreviva a una sesión
+cerrada: es la única fuente de verdad de las decisiones de diseño *y* del
+estado del proyecto, así que **Continue project** retoma en la fase correcta
+sin repetir gates ya superados. Diseño y código nunca divergen porque ambos
+le responden a esa carpeta.
+
 ## `/titi:hotfix` — la capa de reparación
  
 Estructura cada conversación de bug en dos fases gobernadas por
@@ -218,9 +291,9 @@ Referencias oficiales:
 - [Anthropic Academy](https://anthropic.skilljar.com/) — cursos oficiales (Claude Code 101, Agent Skills, Subagents)
 ## Estado del proyecto y contribuciones
  
-- **v0.x — en construcción.** Ambas skills se están calibrando contra
-  bugs reales y sistemas reales (incluyendo un servicio en producción
-  con 116 features).
+- **v0.x — en construcción.** Las skills se están calibrando contra bugs
+  reales, sistemas reales (incluyendo un servicio en producción con 116
+  features) y prototipos reales.
 - La v1.0 se oficializará cuando las skills hayan sido probadas en
   suficientes casos y la metodología quede congelada.
 - ¿Ideas, casos de uso, resultados? Abre un

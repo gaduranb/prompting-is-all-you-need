@@ -57,9 +57,10 @@ don't have to be right — you have to think before delegating.
 ## The lifecycle
  
 ```
-/titi:design   →  design the Tití      (what it is, its domains, its boundaries)
-/titi:feature  →  build on top of it   (roadmap)
-/titi:hotfix   →  repair with evidence (v0)
+/titi:design     →  design the Tití       (what it is, its domains, its boundaries)
+/titi:prototype  →  prototype its frontend (brief → concepts → working MVP)
+/titi:feature    →  build on top of it    (roadmap)
+/titi:hotfix     →  repair with evidence  (v0)
 ```
  
 ## Skills
@@ -67,10 +68,10 @@ don't have to be right — you have to think before delegating.
 | Skill | Status | What it does |
 |---|---|---|
 | [`/titi:design`](skills/design/SKILL.md) | 🚧 v0 | Designs your Tití at a very high level — domains, boundaries, relationships — expressed as navigable visual maps. Nothing is read without your consent; nothing is generated without your confirmation. |
+| [`/titi:prototype`](skills/prototype/SKILL.md) | 🚧 v0 | Takes a brief to a working frontend prototype: design concepts with their own identity, a validated pilot screen, then the rest. You approve by seeing, never by reading tokens. |
 | [`/titi:hotfix`](skills/hotfix/SKILL.md) | 🚧 v0 | Turns any bug report into a diagnosed hotfix, with a verified root cause, evidence, and a traceable commit. |
 | `/titi:feature` | 🗺️ Roadmap | Structure the construction of a new feature, gated by the design map. |
 | `/titi:poc` | 🗺️ Roadmap | Validate one idea fast: one hypothesis, one feature, an opinionated stack. |
-| `/titi:ui` | 🗺️ Roadmap | Discipline the mockup→code flow (design system as source of truth, visual fidelity check). |
 | `/titi:refactor` | 🗺️ Roadmap | Refactor with explicit context and scope. |
  
 ### Installation
@@ -128,6 +129,76 @@ How the map system works:
   <br><em>Example: level 0 map of a logistics platform — 9 domains, 5 actors, 6 externals, all computed by the layout engine.</em>
 </p>
  
+## `/titi:prototype` — the prototyping layer
+
+Takes a brief to a **working frontend prototype**, gated at every phase:
+
+```
+brief → design concepts → pilot screen → all screens
+         (Gate 1)         (Gates 2a/2b)   (light gate per batch)
+```
+
+Nothing scales before it is validated: no screen is designed before Gate 1,
+no pilot code before Gate 2a, no additional screens before Gate 2b. And you
+**approve by seeing** — every gate presents a rendered design, never hex
+codes or font names in the console. Gates and menus always use tappable
+options, never plain text.
+
+Invoking it bare opens a menu: **Full MVP** (the whole pipeline),
+**Design System** (concepts only — delivers the package and stops),
+**Continue project** (reads the project state and resumes at the right
+phase), and **Brand assets** (coming soon). The menu is elastic: if your
+message already carries intent and brief, it starts straight away.
+
+### Concept-first: every project is born aesthetically from zero
+
+There is no catalog of predefined aesthetic directions to pick from — that
+is exactly what makes every AI-built product look like the same product.
+Instead, Gate 1 derives 2–3 **concepts with their own identity** (a proper
+name, a story, a palette) from the **material world of the subject**: the
+real objects, materials, and lights of the brief's domain. A coffee shop
+gets the crema of the extraction, the jute sack, the scale, the steam — not
+a theme called *editorial-warm*.
+
+The concepts must differ in surface technique *and* in temperature, so your
+choice is a real choice. And there is an anti-flat floor: every surface
+combines at least two of {border, layered shadow, blur, gradient, texture},
+and every concept sheet opens with a hero strip that proves the concept at
+full intensity.
+
+<p align="center">
+  <img src="assets/titi-prototype-concepts.png" alt="Example: Gate 1 for a Colombian coffee shop — three concepts, three worlds" width="800">
+  <br><em>Gate 1 for a coffee shop: three concepts, three worlds — each derived from a real object of Colombian coffee, each with its own palette, technique, and signature.</em>
+</p>
+
+### What it orchestrates
+
+Three layers, one criterion: design happens on the **Efecto** canvas (live
+artboards, shaders, brand systems — you can edit them yourself),
+implementation happens with **HeroUI v3** (queried through its real doc
+scripts, because the model's memory of the library is considered outdated
+by default), and the aesthetic judgment comes from **frontend-design**.
+If the Efecto MCP isn't available, the whole flow still runs — the canvas
+becomes self-contained HTML sheets and no gate changes.
+
+### The deliverable is a contract, and it is the memory
+
+Gate 1 materializes `titi_output/design_system/`:
+
+```
+titi_output/design_system/
+  titi-tokens.md        ← the contract: concept, tokens, signature, gates passed
+  design-preview.html   ← the approved concept sheet (self-contained)
+  theme.css             ← tokens as CSS variables, ready for HeroUI
+  assets/               ← exports of the approved artboard
+```
+
+`titi-tokens.md` is what makes the skill survive a closed session: it is
+the single source of truth for design decisions *and* project state, so
+**Continue project** resumes at the right phase without re-running gates
+you already passed. Design and code never diverge because both answer to
+that folder.
+
 ## `/titi:hotfix` — the repair layer
  
 Structures every bug conversation in two phases governed by
@@ -219,8 +290,9 @@ Official references:
 - [Anthropic Academy](https://anthropic.skilljar.com/) — official courses (Claude Code 101, Agent Skills, Subagents)
 ## Project status and contributions
  
-- **v0.x — work in progress.** Both skills are being calibrated against
-  real bugs and real systems (including a 116-feature production service).
+- **v0.x — work in progress.** The skills are being calibrated against
+  real bugs, real systems (including a 116-feature production service), and
+  real prototypes.
 - v1.0 will be made official once the skills have been tested on enough
   cases and the methodology is frozen.
 - Ideas, use cases, results? Open an [issue](../../issues) — reports of
